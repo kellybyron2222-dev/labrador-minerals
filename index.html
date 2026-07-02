@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Open-source critical minerals exploration platform for Labrador, Canada. Serverless, static, MapLibre GL powered." />
+  <title>Labrador Critical Minerals Explorer</title>
+
+  <!-- MapLibre GL JS (CDN, pinned) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" aria-label="Exploration controls">
+      <header class="sidebar__header">
+        <h1 class="sidebar__title">Labrador Minerals</h1>
+        <p class="sidebar__subtitle">Critical Minerals Exploration Platform</p>
+      </header>
+
+      <section class="panel">
+        <h2 class="panel__title">Map Layers</h2>
+        <p class="panel__hint">Toggle static GeoJSON datasets. Add files to <code>/data</code> and register them in <code>js/app.js</code>.</p>
+        <ul id="layer-list" class="layer-list">
+          <!-- Layer toggles injected by app.js -->
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">View</h2>
+        <button id="reset-view" class="btn btn--block" type="button">Reset to Labrador</button>
+      </section>
+
+      <section class="panel panel--meta">
+        <h2 class="panel__title">Coordinates</h2>
+        <dl class="coords">
+          <div class="coords__row"><dt>Lng</dt><dd id="coord-lng">–</dd></div>
+          <div class="coords__row"><dt>Lat</dt><dd id="coord-lat">–</dd></div>
+          <div class="coords__row"><dt>Zoom</dt><dd id="coord-zoom">–</dd></div>
+        </dl>
+      </section>
+
+      <footer class="sidebar__footer">
+        <span>Serverless &middot; Static &middot; GitHub Pages</span>
+      </footer>
+    </aside>
+
+    <!-- Map canvas -->
+    <main id="map" aria-label="Map canvas"></main>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
